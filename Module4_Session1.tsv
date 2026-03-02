@@ -1,0 +1,282 @@
+start	end	text
+800	6560	And as we are starting with a rock topic, today we will have a small intro and then move on
+6560	13840	to the databases for Genii. Our speaker for today's session is Maxim and we will start with
+13840	20800	intro. As I said, Maxim, you're very welcome to start. Hello. I'm very happy to see you all today.
+21920	29920	I will start from organizational topics as well. Depends on how fast we will move potentially
+29920	40560	we will have some small break between sessions, but let's see. So today, mainly we will focus
+41920	54480	exactly on the way how LLM can utilize external information for providing value to the users
+54800	63520	that basically utilize some systems and we will focus on the rock from the different perspective.
+64240	73760	First, our focus and first, our presentation will be around general rock. Why do we need the rock
+74640	82640	and some more practical details that potentially will help you to navigate in this
+83600	91520	huge and complex world where you can find a lot of the tools for the different
+91520	98560	proposed, a lot of the databases, but you don't know where to start and maybe where and how to progress.
+100240	109360	So let's start maybe a bit from the introduction. So I'm a max. Right now it's
+110000	116000	global head of cloud platforms and AI director. So I'm already nine years within
+116000	122640	cyclone. A long time ago, I came here as a middle JavaScript engineer and went through the
+122640	130240	different stages of promotions and I was so lucky to have experience with different SDLC
+131120	140720	processes and stages that's right now. I can jump much deeper not only into engineering
+140720	145680	topics in the developed topics, cloud topics and in the product topics as well.
+147200	158000	So from the start of chat GPT era, I jumped to the AI direction as a self learner and I was
+158000	166640	amazed was the sum of the experience that I got within the LLM and right now my main interest
+167280	176080	is to make a AI system as much reliable as it possible. That's why maybe you can find some of
+176080	182960	the topics that I did from the previous academies around the prompt engineering. This is where I
+182960	193120	started to adopt in LLM and try to make them more reliable. And today we will go through
+194080	201120	like for this presentation, we will go through three first topics. So we will focus on the
+201120	208400	definition and benefits. What we have from the rock, some of the main use cases, so from the
+208400	217440	practical life limitations and we'll cover a bit of what tools you can use to speed up this process.
+219600	228480	So in general, when we are talking about AI adaptation landscape, so basically we have our
+229440	239600	base model and we want to direct that base model in our, for example, like domain or our use case
+239600	251600	or our application. So we need to start guiding or providing or maybe tuning the LLM. And you always
+252240	262320	go from the simplest way of the tuning of the LLM to more complex. In some of the articles you
+262320	267920	can find that even from the engineering, this is some kind of like tuning of the LLM because you
+267920	276320	are changing potential like behavior or narrowing the direction of the LLM. And normally when you
+276320	284960	try to adopt LLM, you are starting from that. The next stage, this is where we will focus mainly
+284960	293680	today for both of the sessions. It's retrieval augmented generation approach. This is where you
+293680	305520	already have some pipeline that helps you to add more extent and extent the knowledge and
+305520	316000	understanding of the LLM. The next stage, it's like about the fine tuning mainly when you already
+316000	324160	need to adopt model in some way or like provide some way of the behavior of the model and for sure
+324160	330960	you can bring more knowledge to the model and the last one, the biggest one where you have a
+331040	340000	combination of RUG and basically fine tuning. And RUG for us, the main approach when we need to
+341200	348560	to have some fresh data or our proprietary data because all of the LLMs have cut off date,
+349600	357600	like with the tool use, they can get access to the more fresh data from the web. But sometimes
+357920	365920	it's better and easier to provide our own data or especially if it's like proprietary and close
+365920	374800	data that you have access, only you have access and they are not publicly. And it's one of the
+374800	384080	like most effective and cost effective way basically to let's say fine tune the model.
+384240	395120	And if we are starting from what exactly is RUG, so this is the pattern that help us to
+396000	404720	add additional knowledge to our model. Like in a simple way, we have this like basic RUG pipeline
+405520	414320	where we have like first stage where we edit our knowledge and vectorize to some of the
+415440	425440	vector DB. And then when our user use our system together with LLM, basically
+426000	434400	first request is given to the vector database, it's doing like some similarity search,
+434400	443200	choosing a few of the chunks or like documents from that vector DB based on how many
+444320	452960	we set up. And then LLM preparing the final response to our user.
+455680	466560	Why it's matters, I already like partially explained, but in addition it's quite often if you
+466560	475520	want to have like better accuracy in the responses because with the usage of the RUG approach,
+475520	483040	you can put like exact data for the different topic that you want to utilize within your system,
+483040	496000	when a user interacts with that. It's quite adaptable because you can quite fast change or update or
+496000	509200	add new knowledge to that RUG database much more cost effective. And it's in addition,
+509200	518400	it's increase efficiency, especially when you need to provide like big amount of your
+519600	527200	like proprietary let's say data or like knowledge because for sure with the current size of
+527200	536640	the context window quite often you can fit a huge portion of the information to the LLM like with
+536640	546400	all of the knowledge that you want to utilize as a part of the output than when LLM is working on
+547440	556240	that data. But a lot of the researchers show them that's bigger context windows that you utilize
+556320	566400	or like bigger prompt you provided to the LLM. You are getting much worse result because LLM
+566400	574960	quite often missing the exact like needed information in the middle. And in addition, you just
+574960	584720	provide in some noise together with that data like some of the words or information that's even
+584720	591840	not connected to your basically use case of the database of the communication with LLM.
+596480	605040	When we are going to deep dive so in the RUG pipeline in general we have two main stages but like when
+605040	614400	we go a bit to the details quite often and especially this information is missing when you're reading
+614400	623440	about the like RUG pipeline it's data preparation for that RUG pipeline because mainly it's focus on
+623440	631200	like the way of the chunking about the database you can use and how you put the data but it's
+631200	638720	quite important to start from the preparation of your data because I've mentioned for example when
+638720	647520	we provide a huge amount of the data to the LLM, one of the big problem that's together with the
+647520	660800	data providing like water or noise that just can navigate LLM when it uses that like prompt
+660880	670720	information or text in the wrong direction. So that's why quite often preparation of your data is
+670720	681360	quite important step as well. Then you have the step where you like preprocessing of the data like
+681680	692480	making like chunking a process because you can you cannot just put all your 100 page documents
+693280	699200	to the vector database because it's probably huge and then LLM basically will get all of that
+699200	709120	100 page documents as a prompt from the from the vector database. So we have like different
+709120	716080	approaches how to split the information that come in with the with the documents and when we
+717520	727440	talking about the documents the the information that's coming as an input can be like in many
+727440	735280	different formats because we we are focusing mainly on the text formats but it can be audio it can
+735280	746400	be video it can be like images and different types like even JavaScript or Python code basis.
+748160	757200	Then we after after the step when we split our data to the smaller pieces we
+757600	768480	convert in that smaller pieces to the numeric value and then that numeric value basically ingest to
+768480	778960	the vector database and we have a step of the retrieval it's one already our user of our system
+779440	789360	basically make the request and our system based on that request making the similarity search
+789360	798880	from the vector database and based on the results of that similarity search it's choosing like top
+798880	807280	key chunks like normally you are setting that it between like five to ten top results that you are
+807280	814320	grabbing from that vector database and then llem decide what part of the information from the
+814320	823280	chunk it should pick up to fulfill the intent of the request of the user and provide the output.
+828160	835760	So chunking and approach to the chunking is a quite important part of this all of the
+835760	850240	rock system because context window of the llem it's limited for most of the llem right now for
+850240	858880	sure we have quite a huge one even within the last Gemini versions they mentioned that it can
+859440	871680	the context window can grow up to two million tokens but still the problem with missing information
+871680	883760	in the middle still persist with huge with huge context that you are providing to the model to the
+883760	894480	models even right now the situation is improving and mainly labs are working quite heavily to
+894480	900480	improve the retrieval and fighting and processing of the whole of the information that you provide
+900480	908400	into the llem but still this is the problem of reliability so to say and within the chunks
+908720	920000	you have like challenges to get the proper balance and if you provide like two large chunks if you
+920000	928320	if you split your document in a two large pieces then you will have as a result like not the best
+928320	936880	retrieval or a lot of the noise or water that you're providing as a part of the request the llem or
+936880	948240	if you putting it too small then you are losing basically the main context of that information
+948880	957520	because it can be split it in a different parts and it can be the case that based on the
+957520	965920	similarity search you will not get the full context of the information and llem can provide
+965920	980320	not reliable response you hear just representation of like three let's say base and main
+981040	990480	chunking strategies so fixed size semantic recursive but for sure you can find a lot of different
+990480	1000960	approaches in terms of chunking so fixed size it's when we split split our information
+1000960	1010400	basically in the fixed size like for example 512 tokens and we we are having like overlap and
+1010400	1020160	overlap basically help us to potentially preserve some context from the previous chunk
+1021360	1030560	and it help us to increase the potential quality of the chunks that we will have it is the simplest
+1031520	1039680	approach and for sure it has each each of the almost each of the approach or I would say like each
+1039680	1053120	approach has some cons and for this approach this is the problem that if you always have
+1053120	1061120	standard size it can be the case that your chunk will be break in a mid of the sentence or
+1061920	1069200	will not have again still the main context that you need to preserve for this chunk and as a result
+1069840	1080320	the quality of the retrieval stage will be much lower the semantic one here quite often
+1081360	1091120	some ML system utilized and it's trying to split all of your information by the meaning and it has
+1091920	1102480	much higher accuracy and in most cases much higher quality of the retrieval stage because
+1102480	1110000	we are preserving in most cases like context that is needed to be in that chunk and when we are
+1110000	1118240	doing the similarity search and top results LLM is getting it's getting the proper context for
+1118240	1128400	all of the chunks that we picked up the problem for sure it's like slower and more expensive
+1128400	1136480	in terms of like compute and depends on the amount of the data that we have but in general the
+1136480	1145200	situation in this direction with the more compute and slower is getting better from the year to year
+1146160	1153520	and later on when we will have the next session I will give you some perspective on how fast
+1154400	1161040	things can can be changed with all of that tools that we utilize in right now for the
+1161040	1169040	agentic system and in this ecosystem in general recursive approach it's still
+1169280	1178160	mainly like coding code in approach without the utilization any of ML or AI system it's
+1178960	1185600	splitting of the information by separators with this approach you basically split
+1186960	1194960	we are chunking based on the structure of our document so we can identify the paragraphs
+1195040	1205200	we can identify the boundaries of the document and like for sure it's a bit more complex than fixized
+1205200	1216880	and still we have that problem with the context because paragraphs still do not represent the
+1216880	1227280	full meaning of your text or your information and this is how that's three different approaches
+1227840	1235520	looks like so when we have the fixed size so we have two close to equal chunks and we have
+1235600	1247600	overlap of the parts of the sentence that we have quite often in our chunks
+1249360	1259280	when we have the recursive so recursive just split our text based on the sentences and semantic
+1259920	1267440	it's more focused on what the meaning we have in each of the parts of our text that we provided
+1269360	1276880	right right now like for the last time a lot of the new approaches evolve in terms of
+1277600	1288240	chunking you can for sure hear about like agentic chunking while we utilizing the LLM and LLM
+1288240	1298880	then provide to us more meaningful approach to this splitting on the chunks of our information
+1300560	1307920	some embedding chunks when we utilize like exact embedding model and based on the
+1308400	1316880	on the meaning of the text it help us to split the information better as well
+1318720	1327440	but they are coming with additional more extensive compute cost time and still
+1328000	1340160	we don't have like 100% reliable system that is the best approach for this splitting chunking or
+1340160	1348240	like embedding of the information so you don't need to implement like all of that
+1348800	1356640	that that that we mentioned like approaches to the chunks so some of the top libraries that's
+1356640	1363120	already fully implemented at least like basic approaches to the chunking so basically the
+1363120	1375600	LLMG chain has has all of the basic approaches not only what I showed earlier in addition then they
+1375680	1388160	have more complex chunking approaches so it's a quiet known library like basically application
+1388160	1398000	framework that helping to build the agentic workflows and in under the hood it has a lot of
+1398720	1408560	additional connectors side libraries that's helping us to build that agentic system and LLM
+1408560	1415600	index from the start it mostly was focused on the rock specific pipelines it has quiet good
+1415600	1424640	performance it's data centric and it's just have a bit different approach how they implement this
+1425520	1435120	chunking strategy but you can find even the same chunking strategy implementation in both libraries
+1435120	1445920	so you can look there try them and most probably you will get quite good results from
+1446720	1454960	best in different chunk approaches for exact your cases in terms of where mainly
+1456400	1464400	rock is using for sure we can we can talk about like from the perspective of general systems and from
+1464400	1470800	the perspective of the use cases when we're talking about perspective from the use cases so custom
+1470800	1481600	support job search detection and you name it while we have quite often updated system updated
+1482720	1489840	information with quite often updated system and mainly that system like proprietary notes fully
+1489840	1496160	publicly available especially but when we are talking about exact systems where it's mainly
+1496320	1504000	device it's like for the AI chatbots like for example if you have some support chatbots you are
+1504000	1515040	putting information to the rock like Q&A information or some support documents for your clients
+1516240	1524240	search and discovery so combination of the keyword and vector search for better meaning of your
+1524240	1538640	searches different compilates as an example it can be even how many of current systems like for
+1538640	1546720	example when we are talking about like cursor or other they basically use rock for the index
+1546720	1557200	indexation of the codebase and much faster than finding the exact places in your in your codebase
+1558240	1570720	for coding and helping to you and when we need the long context reasoning it's quite often
+1570800	1583920	utilized because again the quality of LLAM outputs is going down with the amount of the data that you
+1583920	1590480	feed as a part of their request so splitting and finding the exact parts of the information that
+1590480	1600480	you are going to provide is much better approach so in terms of like common challenges still
+1600480	1610640	chunking and context window as we as I mentioned about the problem with the chunking like if you
+1610640	1618320	provide in quite large chunks then then it's mean that that's quite large chunk then you feed to
+1618320	1627120	the model so we have the problem with the additional not needed information in exact that request
+1629520	1639920	then we have like retrieval quality so it based on the exact system that you that you utilize
+1640000	1652480	I mean like vector database or like approach to the data and latency and costs so for sure if we add
+1652480	1660320	to any system that we are developing if we add some additional layer way you need to retrieve data
+1660320	1667680	or like make some filtering it's it's coming with the cost of latency
+1670880	1679360	some dos and don'ts for the rack system so quite often you always quite often it's better to start
+1679360	1687440	from the simple approach even like from the simple base later on we will go a bit deeper on that
+1688880	1698800	use the metadata filtering in addition to the chunks most of the system provide possibility to
+1698880	1708480	add additional information and metadata like for example some category topic that's then
+1709200	1715520	can be the part of your like filtering mechanism combining the vector and keyword search
+1715520	1724080	so hybrid approach and about that we will talk in our next session monitor the retrieval
+1724320	1734960	quality in addition to our like ingestion and our test we should prepare some pipeline that
+1734960	1744400	will double check the quality of our retrieval system evaluate with the domain specific
+1744400	1751440	question so basically evaluation on that exact system that we are trying to build
+1752240	1759680	to build like more reliable system not rely solely on the vector search so in addition you still have
+1760800	1768240	like your standard searches like keyword and we will discuss about some of the other approaches that's
+1768240	1778080	providing much better results when they work together as a hybrid approach and we're ranking
+1778160	1787840	approach as well one of the biggest problems within the rack this is the security and access control
+1788640	1796400	so it's quite complex to implement this sometimes but already some of the systems exist and
+1798240	1805840	we can just utilize them overload of the LM context so working on the balance of your chunks
+1806560	1810480	it shouldn't be quite weak and for sure shouldn't be quite small because
+1812160	1818720	based on that your user user of your system will get the result that's expected
+1820000	1823920	continuous update and do not skip evaluation framework
+1824640	1836160	and here are not the three main chunking strategies but the systems that's or like libraries
+1836720	1843120	that you can utilize like for the scenarios of learning the domain suggestion it's like
+1843120	1850480	LM chain because you can find a lot of the videos in YouTube it's quite extensive community
+1851040	1857520	around the LM chain and learning of the LM chain and that possibilities so basically you can
+1857520	1866880	utilize aroma potentially sentence transformers or lama and some of the key reasons it's
+1867520	1876080	you can learn fundamentals and from the perspective or risk-free like that stack that's provided
+1876720	1882400	for the for the learning it's like fully open sourcing you can run just on your laptop but for sure
+1882400	1893360	you can if you do not use any data that's shouldn't be sent to the models like chat GPT and stuff
+1893360	1900880	like that you can for sure utilize openly or like Gemini embeddings for the easier approach
+1900880	1909440	and like as a MVP stage quite often we need just to change potentially like Horma
+1910400	1920240	and at the EBIT another embeddings and for the more enterprise systems it can be the case that
+1920240	1928000	LM chain is not enough because it's quite good with the agentic workflows but has the problem with
+1928000	1938080	some agentic collaborative systems and spinal cone and again like OpenEA and Gemini embeddings
+1938960	1950800	one of the top right now in terms of quality the fault configuration so as a start for
+1951600	1959600	80 percentage of your cases chunk size if you if you are using like fixed chunk in approach so
+1959600	1971280	chunk size 512 tokens is enough and golden middle for sure based on your research you can identify
+1971280	1979920	different size of the chunks that working for your cases better 15 percentage of the chunk overlap
+1981520	1992720	top k retrieval i would say like 35 sometimes 10 and embedding dimensions between 700 and 1500s
+1993600	2002720	should be enough this data mainly on the research of the Nvidia and it's kind of like golden middle
+2003040	2012160	middle data and why you can start when you are building your chunk your rock systems but then
+2012160	2021440	within the evaluation and testing you can find your exact the best size for the chunks and for your
+2021440	2036240	rock system just few takeaways so rock this is the system that helping us to provide to the LLM
+2037040	2044240	external knowledge at the query time chunking is quite critical so I will not repeat about the
+2044240	2052400	exact numbers hybrid search is quite often better than like only vector only search
+2054160	2060560	start or always simple not only for the learning when you are starting prototyping all or
+2060560	2069200	development you can start from simpler systems not utilizing from the start the enterprise grade
+2069920	2078720	database is about what we will talk later today and quite important part it's evaluation of your
+2078720	2085920	rock pipeline not only like building but systems that will help you to make the evaluation of
+2085920	2092720	the quality of your pipeline is quite important time for the questions
+2092800	2102560	to be honest we only have three questions yeah I believe we have already answered that but anyway
+2102560	2109840	how do we decide the chunk size for documents how do we decide chunk size for document
+2111520	2120800	you're starting basically from that chunk size that's I provided when we have like 512 tokens
+2121360	2129440	and with the slide in window of 15 percentage and this is why you are starting and then based
+2130560	2138720	on your like further experiments quite often when we are talking about like all AI or like
+2138720	2147600	ML development system you always have part as a research and then you based on the results that
+2147680	2157200	you are getting you are playing with the numbers so based on what you get and what you review
+2157200	2164000	or maybe you already build the evaluation pipeline based on the numbers from the evaluation
+2164640	2174640	pipeline you can then just change your parameters and see if you are getting better results and
+2174640	2184800	then based on that researches based on that evaluations you can get the best number in your case
+2184800	2188960	in terms of what is the size and what is the approach to the chunks should be
+2191040	2197440	thank you Maxnev we have other question from Tolani she said that she found that LLAMs
+2197440	2203040	struggle was analysing survey data she had started putting the documents as PDF and found
+2203040	2209760	that it works better so the questions are which champions strategy would and LLAM use for
+2209760	2218320	survey in PDF format versus CSV and which do you recommend we will talk about this in our next
+2218320	2226400	session okay keep that question for the next session in case we will not answer got it and the
+2226400	2233120	next question is rock is just querying additional info from the internet and puts it in the context
+2233120	2242640	window of your model before providing the answer is it right almost except of internet this is our
+2242640	2251920	like separate database where we store in our data so this is like the domain pipeline but for sure
+2252000	2259920	we can say that this approach that's going to the internet and getting additional data
+2259920	2267520	this is a rock system as well like a rock system because we augmenting additional information
+2267520	2275760	to our LLAM but the base when we are talking about the rock system it's mainly that we have some
+2276160	2287120	separate place where we store in some information that we want our system to utilize as a part of
+2287120	2292640	the of the answer of our LLAM
+2296320	2303680	okay thank you and the last one can I put rock to my newly developed GPT and it will be very
+2303760	2311760	online and up to date is it it my newly developed GPT yep
+2315120	2321120	maybe a person can unmute and just say a few words what does it mean like newly developed GPT
+2322080	2330560	because yes so it's it's my question so I just want to understand do I get it right about
+2331120	2339680	so if I have some LLAM whatever GPT or whatever and I want I don't want to retrain it I just want
+2339680	2348880	a new information like from the new database so it means that I can add this new shiny layer
+2348880	2355760	like a rug and then it's like chroma or whatever and it just varies the data from this chroma
+2355760	2363040	before into the context window and just basically without retraining I will get all the
+2364000	2374160	all the information yes nice then then then it's it's fully correct in in a simple understanding
+2374320	2387520	maybe maybe I just may clarify one point yeah sure so I believe the question was asked by
+2387520	2392960	Vasili so Vasili used like your I think you are oversimplifying it so in the first place you
+2392960	2402320	you have to get your data into chroma so you have to get your data split it into chunks embedded
+2402320	2410720	it's put it into chroma and then yes adding chroma and some rug library on top of your GPT
+2410720	2417680	will work but you will you will get only your data you will not get all the new data available
+2417680	2421920	on the internet for that you would need to integrate with some other tools like internet search
+2422800	2431840	yeah yeah yeah I got it yeah okay thank you so much for your questions maybe you have
+2431840	2438960	other or we can move on to the next part of the session I have one question which is about
+2438960	2445920	the beginning part is just above my last message because without the beginning you mentioned
+2445920	2450720	that rug injects into the prompt but did he mean the model instead because I was confusing me
+2451040	2461520	it's in the chat okay let's go back
+2464560	2473360	when we have the user query just to retread first step in most drug systems well we
+2474320	2485600	based on that query our system find out the top parts of our data that we put to that database
+2485600	2494160	like five potential pieces of the information and then together with the prompt and that
+2494240	2503120	information our our system making the request to the LLM and then LLM together with that
+2503120	2509200	information that we provided from the vector database and the prompted like user query
+2510720	2517600	provide the answer to the user okay I got it so this will happen in the back in
+2517600	2523680	because on the front end I wouldn't see that but I think of prompt as someone who is probably
+2523680	2531520	non-technical I think of whoever I've entered into the chat box yeah for me just like prompt this
+2531520	2541120	is anything that we are providing to the LLM all of the information but yes I understand
+2541520	2554000	like just to show as a simple example of the rug system as well so when we create some projects
+2554000	2562480	for example in the chat GPT the project files that we are adding basically that projects then
+2562480	2572000	our rug system because chat GPT just split that information to the chunks and then utilize
+2572000	2583440	that information when we are asking questions in our chat it's the simple representation of
+2583520	2593120	rug system and you can find all of that like GPT's until you are providing the expected like be
+2593120	2600320	behavior or instruction when you just provide the the files that you want GPT's to utilize it will
+2600320	2611120	be in addition the rug system okay thank you

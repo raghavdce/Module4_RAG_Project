@@ -1,0 +1,845 @@
+WEBVTT
+
+00:00.800 --> 00:06.560
+And as we are starting with a rock topic, today we will have a small intro and then move on
+
+00:06.560 --> 00:13.840
+to the databases for Genii. Our speaker for today's session is Maxim and we will start with
+
+00:13.840 --> 00:20.800
+intro. As I said, Maxim, you're very welcome to start. Hello. I'm very happy to see you all today.
+
+00:21.920 --> 00:29.920
+I will start from organizational topics as well. Depends on how fast we will move potentially
+
+00:29.920 --> 00:40.560
+we will have some small break between sessions, but let's see. So today, mainly we will focus
+
+00:41.920 --> 00:54.480
+exactly on the way how LLM can utilize external information for providing value to the users
+
+00:54.800 --> 01:03.520
+that basically utilize some systems and we will focus on the rock from the different perspective.
+
+01:04.240 --> 01:13.760
+First, our focus and first, our presentation will be around general rock. Why do we need the rock
+
+01:14.640 --> 01:22.640
+and some more practical details that potentially will help you to navigate in this
+
+01:23.600 --> 01:31.520
+huge and complex world where you can find a lot of the tools for the different
+
+01:31.520 --> 01:38.560
+proposed, a lot of the databases, but you don't know where to start and maybe where and how to progress.
+
+01:40.240 --> 01:49.360
+So let's start maybe a bit from the introduction. So I'm a max. Right now it's
+
+01:50.000 --> 01:56.000
+global head of cloud platforms and AI director. So I'm already nine years within
+
+01:56.000 --> 02:02.640
+cyclone. A long time ago, I came here as a middle JavaScript engineer and went through the
+
+02:02.640 --> 02:10.240
+different stages of promotions and I was so lucky to have experience with different SDLC
+
+02:11.120 --> 02:20.720
+processes and stages that's right now. I can jump much deeper not only into engineering
+
+02:20.720 --> 02:25.680
+topics in the developed topics, cloud topics and in the product topics as well.
+
+02:27.200 --> 02:38.000
+So from the start of chat GPT era, I jumped to the AI direction as a self learner and I was
+
+02:38.000 --> 02:46.640
+amazed was the sum of the experience that I got within the LLM and right now my main interest
+
+02:47.280 --> 02:56.080
+is to make a AI system as much reliable as it possible. That's why maybe you can find some of
+
+02:56.080 --> 03:02.960
+the topics that I did from the previous academies around the prompt engineering. This is where I
+
+03:02.960 --> 03:13.120
+started to adopt in LLM and try to make them more reliable. And today we will go through
+
+03:14.080 --> 03:21.120
+like for this presentation, we will go through three first topics. So we will focus on the
+
+03:21.120 --> 03:28.400
+definition and benefits. What we have from the rock, some of the main use cases, so from the
+
+03:28.400 --> 03:37.440
+practical life limitations and we'll cover a bit of what tools you can use to speed up this process.
+
+03:39.600 --> 03:48.480
+So in general, when we are talking about AI adaptation landscape, so basically we have our
+
+03:49.440 --> 03:59.600
+base model and we want to direct that base model in our, for example, like domain or our use case
+
+03:59.600 --> 04:11.600
+or our application. So we need to start guiding or providing or maybe tuning the LLM. And you always
+
+04:12.240 --> 04:22.320
+go from the simplest way of the tuning of the LLM to more complex. In some of the articles you
+
+04:22.320 --> 04:27.920
+can find that even from the engineering, this is some kind of like tuning of the LLM because you
+
+04:27.920 --> 04:36.320
+are changing potential like behavior or narrowing the direction of the LLM. And normally when you
+
+04:36.320 --> 04:44.960
+try to adopt LLM, you are starting from that. The next stage, this is where we will focus mainly
+
+04:44.960 --> 04:53.680
+today for both of the sessions. It's retrieval augmented generation approach. This is where you
+
+04:53.680 --> 05:05.520
+already have some pipeline that helps you to add more extent and extent the knowledge and
+
+05:05.520 --> 05:16.000
+understanding of the LLM. The next stage, it's like about the fine tuning mainly when you already
+
+05:16.000 --> 05:24.160
+need to adopt model in some way or like provide some way of the behavior of the model and for sure
+
+05:24.160 --> 05:30.960
+you can bring more knowledge to the model and the last one, the biggest one where you have a
+
+05:31.040 --> 05:40.000
+combination of RUG and basically fine tuning. And RUG for us, the main approach when we need to
+
+05:41.200 --> 05:48.560
+to have some fresh data or our proprietary data because all of the LLMs have cut off date,
+
+05:49.600 --> 05:57.600
+like with the tool use, they can get access to the more fresh data from the web. But sometimes
+
+05:57.920 --> 06:05.920
+it's better and easier to provide our own data or especially if it's like proprietary and close
+
+06:05.920 --> 06:14.800
+data that you have access, only you have access and they are not publicly. And it's one of the
+
+06:14.800 --> 06:24.080
+like most effective and cost effective way basically to let's say fine tune the model.
+
+06:24.240 --> 06:35.120
+And if we are starting from what exactly is RUG, so this is the pattern that help us to
+
+06:36.000 --> 06:44.720
+add additional knowledge to our model. Like in a simple way, we have this like basic RUG pipeline
+
+06:45.520 --> 06:54.320
+where we have like first stage where we edit our knowledge and vectorize to some of the
+
+06:55.440 --> 07:05.440
+vector DB. And then when our user use our system together with LLM, basically
+
+07:06.000 --> 07:14.400
+first request is given to the vector database, it's doing like some similarity search,
+
+07:14.400 --> 07:23.200
+choosing a few of the chunks or like documents from that vector DB based on how many
+
+07:24.320 --> 07:32.960
+we set up. And then LLM preparing the final response to our user.
+
+07:35.680 --> 07:46.560
+Why it's matters, I already like partially explained, but in addition it's quite often if you
+
+07:46.560 --> 07:55.520
+want to have like better accuracy in the responses because with the usage of the RUG approach,
+
+07:55.520 --> 08:03.040
+you can put like exact data for the different topic that you want to utilize within your system,
+
+08:03.040 --> 08:16.000
+when a user interacts with that. It's quite adaptable because you can quite fast change or update or
+
+08:16.000 --> 08:29.200
+add new knowledge to that RUG database much more cost effective. And it's in addition,
+
+08:29.200 --> 08:38.400
+it's increase efficiency, especially when you need to provide like big amount of your
+
+08:39.600 --> 08:47.200
+like proprietary let's say data or like knowledge because for sure with the current size of
+
+08:47.200 --> 08:56.640
+the context window quite often you can fit a huge portion of the information to the LLM like with
+
+08:56.640 --> 09:06.400
+all of the knowledge that you want to utilize as a part of the output than when LLM is working on
+
+09:07.440 --> 09:16.240
+that data. But a lot of the researchers show them that's bigger context windows that you utilize
+
+09:16.320 --> 09:26.400
+or like bigger prompt you provided to the LLM. You are getting much worse result because LLM
+
+09:26.400 --> 09:34.960
+quite often missing the exact like needed information in the middle. And in addition, you just
+
+09:34.960 --> 09:44.720
+provide in some noise together with that data like some of the words or information that's even
+
+09:44.720 --> 09:51.840
+not connected to your basically use case of the database of the communication with LLM.
+
+09:56.480 --> 10:05.040
+When we are going to deep dive so in the RUG pipeline in general we have two main stages but like when
+
+10:05.040 --> 10:14.400
+we go a bit to the details quite often and especially this information is missing when you're reading
+
+10:14.400 --> 10:23.440
+about the like RUG pipeline it's data preparation for that RUG pipeline because mainly it's focus on
+
+10:23.440 --> 10:31.200
+like the way of the chunking about the database you can use and how you put the data but it's
+
+10:31.200 --> 10:38.720
+quite important to start from the preparation of your data because I've mentioned for example when
+
+10:38.720 --> 10:47.520
+we provide a huge amount of the data to the LLM, one of the big problem that's together with the
+
+10:47.520 --> 11:00.800
+data providing like water or noise that just can navigate LLM when it uses that like prompt
+
+11:00.880 --> 11:10.720
+information or text in the wrong direction. So that's why quite often preparation of your data is
+
+11:10.720 --> 11:21.360
+quite important step as well. Then you have the step where you like preprocessing of the data like
+
+11:21.680 --> 11:32.480
+making like chunking a process because you can you cannot just put all your 100 page documents
+
+11:33.280 --> 11:39.200
+to the vector database because it's probably huge and then LLM basically will get all of that
+
+11:39.200 --> 11:49.120
+100 page documents as a prompt from the from the vector database. So we have like different
+
+11:49.120 --> 11:56.080
+approaches how to split the information that come in with the with the documents and when we
+
+11:57.520 --> 12:07.440
+talking about the documents the the information that's coming as an input can be like in many
+
+12:07.440 --> 12:15.280
+different formats because we we are focusing mainly on the text formats but it can be audio it can
+
+12:15.280 --> 12:26.400
+be video it can be like images and different types like even JavaScript or Python code basis.
+
+12:28.160 --> 12:37.200
+Then we after after the step when we split our data to the smaller pieces we
+
+12:37.600 --> 12:48.480
+convert in that smaller pieces to the numeric value and then that numeric value basically ingest to
+
+12:48.480 --> 12:58.960
+the vector database and we have a step of the retrieval it's one already our user of our system
+
+12:59.440 --> 13:09.360
+basically make the request and our system based on that request making the similarity search
+
+13:09.360 --> 13:18.880
+from the vector database and based on the results of that similarity search it's choosing like top
+
+13:18.880 --> 13:27.280
+key chunks like normally you are setting that it between like five to ten top results that you are
+
+13:27.280 --> 13:34.320
+grabbing from that vector database and then llem decide what part of the information from the
+
+13:34.320 --> 13:43.280
+chunk it should pick up to fulfill the intent of the request of the user and provide the output.
+
+13:48.160 --> 13:55.760
+So chunking and approach to the chunking is a quite important part of this all of the
+
+13:55.760 --> 14:10.240
+rock system because context window of the llem it's limited for most of the llem right now for
+
+14:10.240 --> 14:18.880
+sure we have quite a huge one even within the last Gemini versions they mentioned that it can
+
+14:19.440 --> 14:31.680
+the context window can grow up to two million tokens but still the problem with missing information
+
+14:31.680 --> 14:43.760
+in the middle still persist with huge with huge context that you are providing to the model to the
+
+14:43.760 --> 14:54.480
+models even right now the situation is improving and mainly labs are working quite heavily to
+
+14:54.480 --> 15:00.480
+improve the retrieval and fighting and processing of the whole of the information that you provide
+
+15:00.480 --> 15:08.400
+into the llem but still this is the problem of reliability so to say and within the chunks
+
+15:08.720 --> 15:20.000
+you have like challenges to get the proper balance and if you provide like two large chunks if you
+
+15:20.000 --> 15:28.320
+if you split your document in a two large pieces then you will have as a result like not the best
+
+15:28.320 --> 15:36.880
+retrieval or a lot of the noise or water that you're providing as a part of the request the llem or
+
+15:36.880 --> 15:48.240
+if you putting it too small then you are losing basically the main context of that information
+
+15:48.880 --> 15:57.520
+because it can be split it in a different parts and it can be the case that based on the
+
+15:57.520 --> 16:05.920
+similarity search you will not get the full context of the information and llem can provide
+
+16:05.920 --> 16:20.320
+not reliable response you hear just representation of like three let's say base and main
+
+16:21.040 --> 16:30.480
+chunking strategies so fixed size semantic recursive but for sure you can find a lot of different
+
+16:30.480 --> 16:40.960
+approaches in terms of chunking so fixed size it's when we split split our information
+
+16:40.960 --> 16:50.400
+basically in the fixed size like for example 512 tokens and we we are having like overlap and
+
+16:50.400 --> 17:00.160
+overlap basically help us to potentially preserve some context from the previous chunk
+
+17:01.360 --> 17:10.560
+and it help us to increase the potential quality of the chunks that we will have it is the simplest
+
+17:11.520 --> 17:19.680
+approach and for sure it has each each of the almost each of the approach or I would say like each
+
+17:19.680 --> 17:33.120
+approach has some cons and for this approach this is the problem that if you always have
+
+17:33.120 --> 17:41.120
+standard size it can be the case that your chunk will be break in a mid of the sentence or
+
+17:41.920 --> 17:49.200
+will not have again still the main context that you need to preserve for this chunk and as a result
+
+17:49.840 --> 18:00.320
+the quality of the retrieval stage will be much lower the semantic one here quite often
+
+18:01.360 --> 18:11.120
+some ML system utilized and it's trying to split all of your information by the meaning and it has
+
+18:11.920 --> 18:22.480
+much higher accuracy and in most cases much higher quality of the retrieval stage because
+
+18:22.480 --> 18:30.000
+we are preserving in most cases like context that is needed to be in that chunk and when we are
+
+18:30.000 --> 18:38.240
+doing the similarity search and top results LLM is getting it's getting the proper context for
+
+18:38.240 --> 18:48.400
+all of the chunks that we picked up the problem for sure it's like slower and more expensive
+
+18:48.400 --> 18:56.480
+in terms of like compute and depends on the amount of the data that we have but in general the
+
+18:56.480 --> 19:05.200
+situation in this direction with the more compute and slower is getting better from the year to year
+
+19:06.160 --> 19:13.520
+and later on when we will have the next session I will give you some perspective on how fast
+
+19:14.400 --> 19:21.040
+things can can be changed with all of that tools that we utilize in right now for the
+
+19:21.040 --> 19:29.040
+agentic system and in this ecosystem in general recursive approach it's still
+
+19:29.280 --> 19:38.160
+mainly like coding code in approach without the utilization any of ML or AI system it's
+
+19:38.960 --> 19:45.600
+splitting of the information by separators with this approach you basically split
+
+19:46.960 --> 19:54.960
+we are chunking based on the structure of our document so we can identify the paragraphs
+
+19:55.040 --> 20:05.200
+we can identify the boundaries of the document and like for sure it's a bit more complex than fixized
+
+20:05.200 --> 20:16.880
+and still we have that problem with the context because paragraphs still do not represent the
+
+20:16.880 --> 20:27.280
+full meaning of your text or your information and this is how that's three different approaches
+
+20:27.840 --> 20:35.520
+looks like so when we have the fixed size so we have two close to equal chunks and we have
+
+20:35.600 --> 20:47.600
+overlap of the parts of the sentence that we have quite often in our chunks
+
+20:49.360 --> 20:59.280
+when we have the recursive so recursive just split our text based on the sentences and semantic
+
+20:59.920 --> 21:07.440
+it's more focused on what the meaning we have in each of the parts of our text that we provided
+
+21:09.360 --> 21:16.880
+right right now like for the last time a lot of the new approaches evolve in terms of
+
+21:17.600 --> 21:28.240
+chunking you can for sure hear about like agentic chunking while we utilizing the LLM and LLM
+
+21:28.240 --> 21:38.880
+then provide to us more meaningful approach to this splitting on the chunks of our information
+
+21:40.560 --> 21:47.920
+some embedding chunks when we utilize like exact embedding model and based on the
+
+21:48.400 --> 21:56.880
+on the meaning of the text it help us to split the information better as well
+
+21:58.720 --> 22:07.440
+but they are coming with additional more extensive compute cost time and still
+
+22:08.000 --> 22:20.160
+we don't have like 100% reliable system that is the best approach for this splitting chunking or
+
+22:20.160 --> 22:28.240
+like embedding of the information so you don't need to implement like all of that
+
+22:28.800 --> 22:36.640
+that that that we mentioned like approaches to the chunks so some of the top libraries that's
+
+22:36.640 --> 22:43.120
+already fully implemented at least like basic approaches to the chunking so basically the
+
+22:43.120 --> 22:55.600
+LLMG chain has has all of the basic approaches not only what I showed earlier in addition then they
+
+22:55.680 --> 23:08.160
+have more complex chunking approaches so it's a quiet known library like basically application
+
+23:08.160 --> 23:18.000
+framework that helping to build the agentic workflows and in under the hood it has a lot of
+
+23:18.720 --> 23:28.560
+additional connectors side libraries that's helping us to build that agentic system and LLM
+
+23:28.560 --> 23:35.600
+index from the start it mostly was focused on the rock specific pipelines it has quiet good
+
+23:35.600 --> 23:44.640
+performance it's data centric and it's just have a bit different approach how they implement this
+
+23:45.520 --> 23:55.120
+chunking strategy but you can find even the same chunking strategy implementation in both libraries
+
+23:55.120 --> 24:05.920
+so you can look there try them and most probably you will get quite good results from
+
+24:06.720 --> 24:14.960
+best in different chunk approaches for exact your cases in terms of where mainly
+
+24:16.400 --> 24:24.400
+rock is using for sure we can we can talk about like from the perspective of general systems and from
+
+24:24.400 --> 24:30.800
+the perspective of the use cases when we're talking about perspective from the use cases so custom
+
+24:30.800 --> 24:41.600
+support job search detection and you name it while we have quite often updated system updated
+
+24:42.720 --> 24:49.840
+information with quite often updated system and mainly that system like proprietary notes fully
+
+24:49.840 --> 24:56.160
+publicly available especially but when we are talking about exact systems where it's mainly
+
+24:56.320 --> 25:04.000
+device it's like for the AI chatbots like for example if you have some support chatbots you are
+
+25:04.000 --> 25:15.040
+putting information to the rock like Q&A information or some support documents for your clients
+
+25:16.240 --> 25:24.240
+search and discovery so combination of the keyword and vector search for better meaning of your
+
+25:24.240 --> 25:38.640
+searches different compilates as an example it can be even how many of current systems like for
+
+25:38.640 --> 25:46.720
+example when we are talking about like cursor or other they basically use rock for the index
+
+25:46.720 --> 25:57.200
+indexation of the codebase and much faster than finding the exact places in your in your codebase
+
+25:58.240 --> 26:10.720
+for coding and helping to you and when we need the long context reasoning it's quite often
+
+26:10.800 --> 26:23.920
+utilized because again the quality of LLAM outputs is going down with the amount of the data that you
+
+26:23.920 --> 26:30.480
+feed as a part of their request so splitting and finding the exact parts of the information that
+
+26:30.480 --> 26:40.480
+you are going to provide is much better approach so in terms of like common challenges still
+
+26:40.480 --> 26:50.640
+chunking and context window as we as I mentioned about the problem with the chunking like if you
+
+26:50.640 --> 26:58.320
+provide in quite large chunks then then it's mean that that's quite large chunk then you feed to
+
+26:58.320 --> 27:07.120
+the model so we have the problem with the additional not needed information in exact that request
+
+27:09.520 --> 27:19.920
+then we have like retrieval quality so it based on the exact system that you that you utilize
+
+27:20.000 --> 27:32.480
+I mean like vector database or like approach to the data and latency and costs so for sure if we add
+
+27:32.480 --> 27:40.320
+to any system that we are developing if we add some additional layer way you need to retrieve data
+
+27:40.320 --> 27:47.680
+or like make some filtering it's it's coming with the cost of latency
+
+27:50.880 --> 27:59.360
+some dos and don'ts for the rack system so quite often you always quite often it's better to start
+
+27:59.360 --> 28:07.440
+from the simple approach even like from the simple base later on we will go a bit deeper on that
+
+28:08.880 --> 28:18.800
+use the metadata filtering in addition to the chunks most of the system provide possibility to
+
+28:18.880 --> 28:28.480
+add additional information and metadata like for example some category topic that's then
+
+28:29.200 --> 28:35.520
+can be the part of your like filtering mechanism combining the vector and keyword search
+
+28:35.520 --> 28:44.080
+so hybrid approach and about that we will talk in our next session monitor the retrieval
+
+28:44.320 --> 28:54.960
+quality in addition to our like ingestion and our test we should prepare some pipeline that
+
+28:54.960 --> 29:04.400
+will double check the quality of our retrieval system evaluate with the domain specific
+
+29:04.400 --> 29:11.440
+question so basically evaluation on that exact system that we are trying to build
+
+29:12.240 --> 29:19.680
+to build like more reliable system not rely solely on the vector search so in addition you still have
+
+29:20.800 --> 29:28.240
+like your standard searches like keyword and we will discuss about some of the other approaches that's
+
+29:28.240 --> 29:38.080
+providing much better results when they work together as a hybrid approach and we're ranking
+
+29:38.160 --> 29:47.840
+approach as well one of the biggest problems within the rack this is the security and access control
+
+29:48.640 --> 29:56.400
+so it's quite complex to implement this sometimes but already some of the systems exist and
+
+29:58.240 --> 30:05.840
+we can just utilize them overload of the LM context so working on the balance of your chunks
+
+30:06.560 --> 30:10.480
+it shouldn't be quite weak and for sure shouldn't be quite small because
+
+30:12.160 --> 30:18.720
+based on that your user user of your system will get the result that's expected
+
+30:20.000 --> 30:23.920
+continuous update and do not skip evaluation framework
+
+30:24.640 --> 30:36.160
+and here are not the three main chunking strategies but the systems that's or like libraries
+
+30:36.720 --> 30:43.120
+that you can utilize like for the scenarios of learning the domain suggestion it's like
+
+30:43.120 --> 30:50.480
+LM chain because you can find a lot of the videos in YouTube it's quite extensive community
+
+30:51.040 --> 30:57.520
+around the LM chain and learning of the LM chain and that possibilities so basically you can
+
+30:57.520 --> 31:06.880
+utilize aroma potentially sentence transformers or lama and some of the key reasons it's
+
+31:07.520 --> 31:16.080
+you can learn fundamentals and from the perspective or risk-free like that stack that's provided
+
+31:16.720 --> 31:22.400
+for the for the learning it's like fully open sourcing you can run just on your laptop but for sure
+
+31:22.400 --> 31:33.360
+you can if you do not use any data that's shouldn't be sent to the models like chat GPT and stuff
+
+31:33.360 --> 31:40.880
+like that you can for sure utilize openly or like Gemini embeddings for the easier approach
+
+31:40.880 --> 31:49.440
+and like as a MVP stage quite often we need just to change potentially like Horma
+
+31:50.400 --> 32:00.240
+and at the EBIT another embeddings and for the more enterprise systems it can be the case that
+
+32:00.240 --> 32:08.000
+LM chain is not enough because it's quite good with the agentic workflows but has the problem with
+
+32:08.000 --> 32:18.080
+some agentic collaborative systems and spinal cone and again like OpenEA and Gemini embeddings
+
+32:18.960 --> 32:30.800
+one of the top right now in terms of quality the fault configuration so as a start for
+
+32:31.600 --> 32:39.600
+80 percentage of your cases chunk size if you if you are using like fixed chunk in approach so
+
+32:39.600 --> 32:51.280
+chunk size 512 tokens is enough and golden middle for sure based on your research you can identify
+
+32:51.280 --> 32:59.920
+different size of the chunks that working for your cases better 15 percentage of the chunk overlap
+
+33:01.520 --> 33:12.720
+top k retrieval i would say like 35 sometimes 10 and embedding dimensions between 700 and 1500s
+
+33:13.600 --> 33:22.720
+should be enough this data mainly on the research of the Nvidia and it's kind of like golden middle
+
+33:23.040 --> 33:32.160
+middle data and why you can start when you are building your chunk your rock systems but then
+
+33:32.160 --> 33:41.440
+within the evaluation and testing you can find your exact the best size for the chunks and for your
+
+33:41.440 --> 33:56.240
+rock system just few takeaways so rock this is the system that helping us to provide to the LLM
+
+33:57.040 --> 34:04.240
+external knowledge at the query time chunking is quite critical so I will not repeat about the
+
+34:04.240 --> 34:12.400
+exact numbers hybrid search is quite often better than like only vector only search
+
+34:14.160 --> 34:20.560
+start or always simple not only for the learning when you are starting prototyping all or
+
+34:20.560 --> 34:29.200
+development you can start from simpler systems not utilizing from the start the enterprise grade
+
+34:29.920 --> 34:38.720
+database is about what we will talk later today and quite important part it's evaluation of your
+
+34:38.720 --> 34:45.920
+rock pipeline not only like building but systems that will help you to make the evaluation of
+
+34:45.920 --> 34:52.720
+the quality of your pipeline is quite important time for the questions
+
+34:52.800 --> 35:02.560
+to be honest we only have three questions yeah I believe we have already answered that but anyway
+
+35:02.560 --> 35:09.840
+how do we decide the chunk size for documents how do we decide chunk size for document
+
+35:11.520 --> 35:20.800
+you're starting basically from that chunk size that's I provided when we have like 512 tokens
+
+35:21.360 --> 35:29.440
+and with the slide in window of 15 percentage and this is why you are starting and then based
+
+35:30.560 --> 35:38.720
+on your like further experiments quite often when we are talking about like all AI or like
+
+35:38.720 --> 35:47.600
+ML development system you always have part as a research and then you based on the results that
+
+35:47.680 --> 35:57.200
+you are getting you are playing with the numbers so based on what you get and what you review
+
+35:57.200 --> 36:04.000
+or maybe you already build the evaluation pipeline based on the numbers from the evaluation
+
+36:04.640 --> 36:14.640
+pipeline you can then just change your parameters and see if you are getting better results and
+
+36:14.640 --> 36:24.800
+then based on that researches based on that evaluations you can get the best number in your case
+
+36:24.800 --> 36:28.960
+in terms of what is the size and what is the approach to the chunks should be
+
+36:31.040 --> 36:37.440
+thank you Maxnev we have other question from Tolani she said that she found that LLAMs
+
+36:37.440 --> 36:43.040
+struggle was analysing survey data she had started putting the documents as PDF and found
+
+36:43.040 --> 36:49.760
+that it works better so the questions are which champions strategy would and LLAM use for
+
+36:49.760 --> 36:58.320
+survey in PDF format versus CSV and which do you recommend we will talk about this in our next
+
+36:58.320 --> 37:06.400
+session okay keep that question for the next session in case we will not answer got it and the
+
+37:06.400 --> 37:13.120
+next question is rock is just querying additional info from the internet and puts it in the context
+
+37:13.120 --> 37:22.640
+window of your model before providing the answer is it right almost except of internet this is our
+
+37:22.640 --> 37:31.920
+like separate database where we store in our data so this is like the domain pipeline but for sure
+
+37:32.000 --> 37:39.920
+we can say that this approach that's going to the internet and getting additional data
+
+37:39.920 --> 37:47.520
+this is a rock system as well like a rock system because we augmenting additional information
+
+37:47.520 --> 37:55.760
+to our LLAM but the base when we are talking about the rock system it's mainly that we have some
+
+37:56.160 --> 38:07.120
+separate place where we store in some information that we want our system to utilize as a part of
+
+38:07.120 --> 38:12.640
+the of the answer of our LLAM
+
+38:16.320 --> 38:23.680
+okay thank you and the last one can I put rock to my newly developed GPT and it will be very
+
+38:23.760 --> 38:31.760
+online and up to date is it it my newly developed GPT yep
+
+38:35.120 --> 38:41.120
+maybe a person can unmute and just say a few words what does it mean like newly developed GPT
+
+38:42.080 --> 38:50.560
+because yes so it's it's my question so I just want to understand do I get it right about
+
+38:51.120 --> 38:59.680
+so if I have some LLAM whatever GPT or whatever and I want I don't want to retrain it I just want
+
+38:59.680 --> 39:08.880
+a new information like from the new database so it means that I can add this new shiny layer
+
+39:08.880 --> 39:15.760
+like a rug and then it's like chroma or whatever and it just varies the data from this chroma
+
+39:15.760 --> 39:23.040
+before into the context window and just basically without retraining I will get all the
+
+39:24.000 --> 39:34.160
+all the information yes nice then then then it's it's fully correct in in a simple understanding
+
+39:34.320 --> 39:47.520
+maybe maybe I just may clarify one point yeah sure so I believe the question was asked by
+
+39:47.520 --> 39:52.960
+Vasili so Vasili used like your I think you are oversimplifying it so in the first place you
+
+39:52.960 --> 40:02.320
+you have to get your data into chroma so you have to get your data split it into chunks embedded
+
+40:02.320 --> 40:10.720
+it's put it into chroma and then yes adding chroma and some rug library on top of your GPT
+
+40:10.720 --> 40:17.680
+will work but you will you will get only your data you will not get all the new data available
+
+40:17.680 --> 40:21.920
+on the internet for that you would need to integrate with some other tools like internet search
+
+40:22.800 --> 40:31.840
+yeah yeah yeah I got it yeah okay thank you so much for your questions maybe you have
+
+40:31.840 --> 40:38.960
+other or we can move on to the next part of the session I have one question which is about
+
+40:38.960 --> 40:45.920
+the beginning part is just above my last message because without the beginning you mentioned
+
+40:45.920 --> 40:50.720
+that rug injects into the prompt but did he mean the model instead because I was confusing me
+
+40:51.040 --> 41:01.520
+it's in the chat okay let's go back
+
+41:04.560 --> 41:13.360
+when we have the user query just to retread first step in most drug systems well we
+
+41:14.320 --> 41:25.600
+based on that query our system find out the top parts of our data that we put to that database
+
+41:25.600 --> 41:34.160
+like five potential pieces of the information and then together with the prompt and that
+
+41:34.240 --> 41:43.120
+information our our system making the request to the LLM and then LLM together with that
+
+41:43.120 --> 41:49.200
+information that we provided from the vector database and the prompted like user query
+
+41:50.720 --> 41:57.600
+provide the answer to the user okay I got it so this will happen in the back in
+
+41:57.600 --> 42:03.680
+because on the front end I wouldn't see that but I think of prompt as someone who is probably
+
+42:03.680 --> 42:11.520
+non-technical I think of whoever I've entered into the chat box yeah for me just like prompt this
+
+42:11.520 --> 42:21.120
+is anything that we are providing to the LLM all of the information but yes I understand
+
+42:21.520 --> 42:34.000
+like just to show as a simple example of the rug system as well so when we create some projects
+
+42:34.000 --> 42:42.480
+for example in the chat GPT the project files that we are adding basically that projects then
+
+42:42.480 --> 42:52.000
+our rug system because chat GPT just split that information to the chunks and then utilize
+
+42:52.000 --> 43:03.440
+that information when we are asking questions in our chat it's the simple representation of
+
+43:03.520 --> 43:13.120
+rug system and you can find all of that like GPT's until you are providing the expected like be
+
+43:13.120 --> 43:20.320
+behavior or instruction when you just provide the the files that you want GPT's to utilize it will
+
+43:20.320 --> 43:31.120
+be in addition the rug system okay thank you
+
